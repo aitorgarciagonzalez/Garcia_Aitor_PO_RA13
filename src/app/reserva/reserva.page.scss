@@ -1,0 +1,21 @@
+ion-list {
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--ion-color-step-150, #d7d8da);
+  border-radius: var(--border-radius, 8px);
+  overflow: hidden;
+}
+
+ion-item {
+  --padding-start: 1rem;
+  --inner-padding-end: 1rem;
+}
+
+ion-note[color='danger'] {
+  display: block;
+  margin: 0.5rem 1rem;
+}
+
+ion-button {
+  margin-top: 1.5rem;
+  --border-radius: 12px;
+}

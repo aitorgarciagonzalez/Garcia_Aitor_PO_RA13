@@ -1,34 +1,90 @@
-<!-- Generado con "Figma to Code" a partir del frame "Reserva" -->
-<div class="frame-12"
-     style="position:absolute;left:0;top:0;width:390px;height:844px;background:#FFFFFF">
-  <div class="text-1" style="position:absolute;left:24px;top:48px;font-family:Inter;
-       font-size:28px;font-weight:700;color:#1A1A1A">Reserva de sala</div>
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Reserva de sala</ion-title>
+  </ion-toolbar>
+</ion-header>
 
-  <div class="rectangle-3" style="position:absolute;left:24px;top:120px;width:342px;
-       height:48px;border:1px solid #C4C4C4;border-radius:8px"></div>
-  <div class="text-2" style="position:absolute;left:40px;top:134px;font-size:16px;
-       color:#9E9E9E">Correo electrónico</div>
+<ion-content class="ion-padding">
+  <form (ngSubmit)="reservar()" novalidate>
+    <ion-list lines="full">
+      <ion-item>
+        <ion-input
+          [(ngModel)]="correo"
+          name="correo"
+          type="email"
+          label="Correo electrónico"
+          labelPlacement="floating"
+          required
+          errorText="Correo no válido"
+          clearInput="true"
+          [class.ion-touched]="correoTocado"
+          [class.ion-invalid]="correoTocado && !correoValido"
+          [class.ion-valid]="correoTocado && correoValido"
+          (ionInput)="validarCorreo($event)"
+        />
+      </ion-item>
+      <ion-item>
+        <ion-input
+          [(ngModel)]="asistentes"
+          name="asistentes"
+          type="number"
+          label="Nº de asistentes"
+          labelPlacement="floating"
+          min="1"
+          max="60"
+          required
+        />
+      </ion-item>
+      <ion-item>
+        <ion-select
+          [(ngModel)]="salaId"
+          name="sala"
+          label="Sala"
+          placeholder="Elige una sala"
+          interface="action-sheet"
+          (ionChange)="cambiarSala($event)"
+        >
+          @for (sala of salas; track sala.id) {
+            <ion-select-option [value]="sala.id">{{ sala.nombre }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      @if (salaSeleccionada) {
+        <ion-item lines="none">
+          <ion-note>Aforo: {{ salaSeleccionada.aforo }} plazas</ion-note>
+          @if (asistentes > salaSeleccionada.aforo) {
+            <ion-note slot="end" color="danger">Superas el aforo de esta sala</ion-note>
+          }
+        </ion-item>
+      }
+      <ion-item>
+        <ion-checkbox [(ngModel)]="proyector" name="proyector" labelPlacement="end" justify="start">
+          Necesito proyector
+        </ion-checkbox>
+      </ion-item>
+      <ion-item>
+        <ion-label>Fecha de reserva</ion-label>
+        <ion-datetime-button datetime="fecha-reserva" />
+      </ion-item>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime
+            id="fecha-reserva"
+            [(ngModel)]="fecha"
+            name="fecha"
+            presentation="date"
+            [min]="fechaMinima"
+            [showDefaultButtons]="true"
+          />
+        </ng-template>
+      </ion-modal>
+    </ion-list>
 
-  <div class="rectangle-4" style="position:absolute;left:24px;top:192px;width:342px;
-       height:48px;border:1px solid #C4C4C4;border-radius:8px"></div>
-  <div class="text-3" style="position:absolute;left:40px;top:206px;font-size:16px;
-       color:#9E9E9E">Nº de asistentes</div>
-
-  <div class="rectangle-5" style="position:absolute;left:24px;top:264px;width:342px;
-       height:48px;border:1px solid #C4C4C4;border-radius:8px"></div>
-  <div class="text-4" style="position:absolute;left:40px;top:278px;font-size:16px;
-       color:#9E9E9E">Sala ▾</div>
-
-  <div class="group-7" style="position:absolute;left:24px;top:336px">
-    <div class="rectangle-6" style="width:20px;height:20px;border:2px solid #3880FF;
-         border-radius:4px"></div>
-    <div class="text-5" style="position:absolute;left:32px;top:0;font-size:16px">
-      Necesito proyector</div>
-  </div>
-
-  <div class="button-1" style="position:absolute;left:24px;top:760px;width:342px;
-       height:52px;background:#B0B0B0;border-radius:12px">
-    <div class="text-6" style="text-align:center;line-height:52px;color:#FFFFFF;
-         font-weight:600">Reservar</div>
-  </div>
-</div>
+    @if (formularioTocado && salaSeleccionada && asistentes > salaSeleccionada.aforo) {
+      <ion-note color="danger">Reduce el número de asistentes para continuar.</ion-note>
+    }
+    <ion-button expand="block" color="primary" type="submit" [disabled]="!formularioValido">
+      Reservar
+    </ion-button>
+  </form>
+</ion-content>
