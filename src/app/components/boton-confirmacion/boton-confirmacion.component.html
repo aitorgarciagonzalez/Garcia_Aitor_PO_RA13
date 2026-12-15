@@ -1,0 +1,8 @@
+<ion-button
+  [color]="estado === 'confirmando' ? 'warning' : color"
+  [disabled]="disabled"
+  [attr.aria-live]="'polite'"
+  (click)="pulsar()"
+>
+  {{ estado === 'confirmando' ? textoConfirmacion : texto }}
+</ion-button>

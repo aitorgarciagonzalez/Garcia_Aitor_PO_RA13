@@ -1,0 +1,28 @@
+<ion-header><ion-toolbar><ion-title>Catálogo de componentes</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <h1>Botón de confirmación</h1>
+  <p>Prueba los tres ejemplos. Cada acción queda registrada con hora y origen.</p>
+  <ion-card>
+    <ion-card-header><ion-card-title>Predeterminado</ion-card-title></ion-card-header>
+    <ion-card-content>
+      <app-boton-confirmacion (confirmado)="registrar('Predeterminado', 'confirmado')" (cancelado)="registrar('Predeterminado', 'cancelado')" (estadoCambio)="registrarEstado('Predeterminado', $event)" />
+    </ion-card-content>
+  </ion-card>
+  <ion-card>
+    <ion-card-header><ion-card-title>Textos personalizados</ion-card-title></ion-card-header>
+    <ion-card-content>
+      <app-boton-confirmacion texto="Borrar" textoConfirmacion="¿Borrar ahora?" color="tertiary" (confirmado)="registrar('Personalizado', 'confirmado')" (cancelado)="registrar('Personalizado', 'cancelado')" (estadoCambio)="registrarEstado('Personalizado', $event)" />
+    </ion-card-content>
+  </ion-card>
+  <ion-card>
+    <ion-card-header><ion-card-title>Deshabilitado</ion-card-title></ion-card-header>
+    <ion-card-content>
+      <app-boton-confirmacion texto="No disponible" [disabled]="true" (confirmado)="registrar('Deshabilitado', 'confirmado')" (cancelado)="registrar('Deshabilitado', 'cancelado')" (estadoCambio)="registrarEstado('Deshabilitado', $event)" />
+    </ion-card-content>
+  </ion-card>
+  <h2>Registro de eventos</h2>
+  <ion-list>
+    @for (evento of eventos; track $index) { <ion-item>{{ evento }}</ion-item> }
+    @if (eventos.length === 0) { <ion-item>Aún no hay eventos.</ion-item> }
+  </ion-list>
+</ion-content>
